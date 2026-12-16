@@ -1,8 +1,17 @@
 """Unit tests for app.py."""
 
+import importlib.util
+from pathlib import Path
+
 import pytest
 
-from app import divide
+_APP_PATH = Path(__file__).resolve().parents[1] / "app.py"
+_SPEC = importlib.util.spec_from_file_location("root_app", _APP_PATH)
+_ROOT_APP = importlib.util.module_from_spec(_SPEC)
+assert _SPEC and _SPEC.loader
+_SPEC.loader.exec_module(_ROOT_APP)
+
+divide = _ROOT_APP.divide
 
 
 def test_divide_valid():
