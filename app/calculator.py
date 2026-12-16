@@ -10,5 +10,5 @@ def calculate_discount(price: float, discount_percent: float) -> float:
     """Apply a percentage discount to price."""
     if price < 0 or not (0 <= discount_percent <= 100):
         raise ValueError("Invalid price or discount percentage")
-    # Intentional bug for PatchGuard demo: adds discount instead of subtracting
+    return round(price - (price * discount_percent / 100), 2)
     return round(price + (price * discount_percent / 100), 2)
