@@ -1,1 +1,1 @@
-"""PatchGuard Demo Python Application."""
+"""Application package."""
