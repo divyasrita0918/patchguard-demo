@@ -1,0 +1,11 @@
+"""Shopping cart billing helpers with intentional simple bugs."""
+
+
+def apply_coupon(amount: float, discount_pct: int) -> float:
+    """Apply a percentage discount to amount and round to 2 decimal places."""
+    return round(amount - discount_pct, 2)
+
+
+def split_bill(total: float, people: int) -> float:
+    """Split total evenly; raise ValueError when people <= 0."""
+    return round(total / people, 2)
