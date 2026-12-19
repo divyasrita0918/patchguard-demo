@@ -6,4 +6,7 @@ from typing import Any, Dict
 
 def safe_parse_json(raw: str) -> Dict[str, Any]:
     """Parse a JSON object string, returning {} if invalid or empty."""
-    return json.loads(raw)
+    try:
+        return json.loads(raw)
+    except (json.JSONDecodeError, TypeError):
+        return {}

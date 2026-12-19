@@ -6,4 +6,4 @@ def format_greeting(name: str) -> str:
     cleaned = name.strip()
     if not cleaned:
         return "Hello, Guest!"
-    return f"Hello, {cleaned.lower()}!"
+    return f"Hello, {cleaned.capitalize()}!"
