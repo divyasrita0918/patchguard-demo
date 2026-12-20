@@ -3,4 +3,4 @@
 
 def format_total(amount: float) -> str:
     """Format a dollar total with two decimal places."""
-    return "Total: $" + amount
+    return f"Total: ${amount:.2f}"
